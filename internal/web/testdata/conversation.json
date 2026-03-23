@@ -1,0 +1,107 @@
+{
+  "uuid": "conv-001",
+  "name": "Test Conversation",
+  "created_at": "2026-03-20T10:00:00.000Z",
+  "updated_at": "2026-03-20T10:05:00.000Z",
+  "model": "claude-sonnet-4-5-20250514",
+  "current_leaf_message_uuid": "msg-004",
+  "chat_messages": [
+    {
+      "uuid": "msg-001",
+      "index": 0,
+      "sender": "human",
+      "created_at": "2026-03-20T10:00:00.000Z",
+      "updated_at": "2026-03-20T10:00:00.000Z",
+      "text": "Write a hello world in Python",
+      "content": [{"type": "text", "text": "Write a hello world in Python"}],
+      "parent_message_uuid": null,
+      "truncated": false
+    },
+    {
+      "uuid": "msg-002",
+      "index": 1,
+      "sender": "assistant",
+      "created_at": "2026-03-20T10:00:05.000Z",
+      "updated_at": "2026-03-20T10:00:05.000Z",
+      "text": "Here's a simple hello world in Python:",
+      "content": [
+        {"type": "thinking", "text": "The user wants a simple Python hello world program."},
+        {"type": "text", "text": "Here's a simple hello world in Python:"},
+        {
+          "type": "tool_use",
+          "name": "artifacts",
+          "input": {
+            "id": "art-001",
+            "identifier": "hello-world",
+            "title": "Hello World",
+            "content": "print(\"Hello, World!\")",
+            "type": "application/vnd.ant.code",
+            "language": "python"
+          },
+          "display_content": {"type": "code_block", "text": "print(\"Hello, World!\")"}
+        }
+      ],
+      "parent_message_uuid": "msg-001",
+      "truncated": false
+    },
+    {
+      "uuid": "msg-003",
+      "index": 2,
+      "sender": "human",
+      "created_at": "2026-03-20T10:01:00.000Z",
+      "updated_at": "2026-03-20T10:01:00.000Z",
+      "text": "Now make it a function",
+      "content": [{"type": "text", "text": "Now make it a function"}],
+      "parent_message_uuid": "msg-002",
+      "truncated": false
+    },
+    {
+      "uuid": "msg-004",
+      "index": 3,
+      "sender": "assistant",
+      "created_at": "2026-03-20T10:01:05.000Z",
+      "updated_at": "2026-03-20T10:01:05.000Z",
+      "text": "Here it is as a function:",
+      "content": [
+        {"type": "text", "text": "Here it is as a function:"},
+        {
+          "type": "tool_use",
+          "name": "artifacts",
+          "input": {
+            "id": "art-002",
+            "identifier": "hello-func",
+            "title": "Hello Function",
+            "content": "def hello():\n    print(\"Hello, World!\")\n\nhello()",
+            "type": "application/vnd.ant.code",
+            "language": "python"
+          },
+          "display_content": {"type": "code_block", "text": "def hello():\n    print(\"Hello, World!\")\n\nhello()"}
+        }
+      ],
+      "parent_message_uuid": "msg-003",
+      "truncated": false
+    },
+    {
+      "uuid": "msg-branch-001",
+      "index": 4,
+      "sender": "human",
+      "created_at": "2026-03-20T10:02:00.000Z",
+      "updated_at": "2026-03-20T10:02:00.000Z",
+      "text": "This is an abandoned branch message",
+      "content": [{"type": "text", "text": "This is an abandoned branch message"}],
+      "parent_message_uuid": "msg-001",
+      "truncated": false
+    },
+    {
+      "uuid": "msg-branch-002",
+      "index": 5,
+      "sender": "assistant",
+      "created_at": "2026-03-20T10:02:05.000Z",
+      "updated_at": "2026-03-20T10:02:05.000Z",
+      "text": "This reply is on the abandoned branch",
+      "content": [{"type": "text", "text": "This reply is on the abandoned branch"}],
+      "parent_message_uuid": "msg-branch-001",
+      "truncated": false
+    }
+  ]
+}

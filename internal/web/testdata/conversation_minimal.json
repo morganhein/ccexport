@@ -1,0 +1,32 @@
+{
+  "uuid": "conv-minimal",
+  "name": "Minimal Chat",
+  "created_at": "2026-03-20T10:00:00.000Z",
+  "updated_at": "2026-03-20T10:00:10.000Z",
+  "model": null,
+  "current_leaf_message_uuid": "msg-b",
+  "chat_messages": [
+    {
+      "uuid": "msg-a",
+      "index": 0,
+      "sender": "human",
+      "created_at": "2026-03-20T10:00:00.000Z",
+      "updated_at": "2026-03-20T10:00:00.000Z",
+      "text": "Hello",
+      "content": [{"type": "text", "text": "Hello"}],
+      "parent_message_uuid": null,
+      "truncated": false
+    },
+    {
+      "uuid": "msg-b",
+      "index": 1,
+      "sender": "assistant",
+      "created_at": "2026-03-20T10:00:10.000Z",
+      "updated_at": "2026-03-20T10:00:10.000Z",
+      "text": "Hi there!",
+      "content": [{"type": "text", "text": "Hi there!"}],
+      "parent_message_uuid": "msg-a",
+      "truncated": false
+    }
+  ]
+}

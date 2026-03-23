@@ -135,7 +135,7 @@ func (e *MarkdownExporter) writeTurn(b *strings.Builder, turn *conversation.Turn
 
 func (e *MarkdownExporter) writeResponse(b *strings.Builder, resp *conversation.Response, subAgents *[]subAgentRef) {
 	// Skip empty responses (e.g. thinking-only when thinking is excluded).
-	if len(resp.Texts) == 0 && len(resp.Thinking) == 0 && len(resp.ToolCalls) == 0 {
+	if len(resp.Texts) == 0 && len(resp.Thinking) == 0 && len(resp.ToolCalls) == 0 && len(resp.Artifacts) == 0 {
 		return
 	}
 
@@ -163,6 +163,10 @@ func (e *MarkdownExporter) writeResponse(b *strings.Builder, resp *conversation.
 
 	for _, tc := range resp.ToolCalls {
 		e.writeToolCall(b, &tc, subAgents)
+	}
+
+	for _, art := range resp.Artifacts {
+		e.writeArtifact(b, &art)
 	}
 }
 
@@ -220,6 +224,15 @@ func (e *MarkdownExporter) writeToolCall(b *strings.Builder, tc *conversation.To
 			fmt.Fprintf(b, "*See [Sub-agent: %s](#sub-agent-%s) below.*\n\n", agentID, agentID)
 		}
 	}
+}
+
+func (e *MarkdownExporter) writeArtifact(b *strings.Builder, art *conversation.Artifact) {
+	fmt.Fprintf(b, "### Artifact: %s\n\n", art.Title)
+	lang := art.Language
+	if lang == "" {
+		lang = art.Type
+	}
+	fmt.Fprintf(b, "```%s\n%s\n```\n\n", lang, art.Content)
 }
 
 func (e *MarkdownExporter) writeSubAgentSections(b *strings.Builder, refs []subAgentRef) {

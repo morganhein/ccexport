@@ -36,14 +36,24 @@ type UserMessage struct {
 
 // Response is a single assistant message.
 type Response struct {
-	UUID       string       `json:"uuid"`
-	Timestamp  time.Time    `json:"timestamp"`
-	Model      string       `json:"model,omitempty"`
-	Texts      []string     `json:"texts,omitempty"`
-	Thinking   []string     `json:"thinking,omitempty"`
-	ToolCalls  []ToolCall   `json:"tool_calls,omitempty"`
+	UUID       string        `json:"uuid"`
+	Timestamp  time.Time     `json:"timestamp"`
+	Model      string        `json:"model,omitempty"`
+	Texts      []string      `json:"texts,omitempty"`
+	Thinking   []string      `json:"thinking,omitempty"`
+	ToolCalls  []ToolCall    `json:"tool_calls,omitempty"`
+	Artifacts  []Artifact    `json:"artifacts,omitempty"`
 	Usage      *claude.Usage `json:"usage,omitempty"`
-	StopReason string       `json:"stop_reason,omitempty"`
+	StopReason string        `json:"stop_reason,omitempty"`
+}
+
+// Artifact represents a claude.ai artifact (code, document, etc.).
+type Artifact struct {
+	ID       string `json:"id"`
+	Title    string `json:"title"`
+	Content  string `json:"content"`
+	Type     string `json:"type"`
+	Language string `json:"language,omitempty"`
 }
 
 // ToolCall represents a tool invocation and its result.
