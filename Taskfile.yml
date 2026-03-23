@@ -1,0 +1,12 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  dev:
+    desc: "Run a dev task (usage: task dev -- <task>)"
+    cmds:
+      - task -t Taskfile.dev.yml {{.CLI_ARGS}}

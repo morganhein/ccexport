@@ -1,0 +1,37 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show available dev tasks
+    cmds:
+      - task -t Taskfile.dev.yml --list
+
+  build:
+    desc: Build the ccexport binary
+    cmds:
+      - go build -o bin/ccexport ./cmd/ccexport
+
+  test:
+    desc: Run all tests
+    cmds:
+      - go test ./...
+
+  test:verbose:
+    desc: Run all tests with verbose output
+    cmds:
+      - go test -v ./...
+
+  fmt:
+    desc: Format all Go files
+    cmds:
+      - gofmt -w .
+
+  fmt:check:
+    desc: Check Go formatting
+    cmds:
+      - test -z "$(gofmt -l .)"
+
+  vet:
+    desc: Run go vet
+    cmds:
+      - go vet ./...
